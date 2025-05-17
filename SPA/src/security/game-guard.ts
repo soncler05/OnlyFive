@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { ActivatedRoute, ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot, UrlTree } from "@angular/router";
+import { ActivatedRoute, ActivatedRouteSnapshot, Router, RouterStateSnapshot, UrlTree } from "@angular/router";
 import { Observable, Subject } from "rxjs";
 import { map, tap } from "rxjs/operators";
 import { AlertService, DialogType } from "src/Services/alert.service";
@@ -10,7 +10,7 @@ import { Helper } from "src/tools/Helper";
 import { Game } from "src/Types/Game";
 
 @Injectable()
-export class GameGuard implements CanActivate {
+export class GameGuard  {
     game: Game;
     
     public get ended() : boolean {
