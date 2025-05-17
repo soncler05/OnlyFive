@@ -17,7 +17,7 @@ import { ModalModule } from 'ngx-bootstrap/modal';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations'
 import { BsDropdownConfig, BsDropdownModule } from 'ngx-bootstrap/dropdown';
 import { AuthService } from 'src/Services/auth.service';
-import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { environment } from 'src/environments/environment';
 import { SocialLoginModule, SocialAuthServiceConfig } from "angularx-social-login";
@@ -40,8 +40,7 @@ import { CommentComponent } from './home-game/comment/comment.component';
 
 
 const GUARDS = [GameGuard];
-@NgModule({
-    declarations: [
+@NgModule({ declarations: [
         AppComponent,
         HomeGameComponent,
         HomeComponent,
@@ -57,10 +56,8 @@ const GUARDS = [GameGuard];
         GeneralModalComponent,
         CommentComponent
     ],
-    imports: [
-        ReactiveFormsModule,
+    bootstrap: [AppComponent], imports: [ReactiveFormsModule,
         BrowserModule,
-        HttpClientModule,
         FormsModule,
         AppRoutingModule,
         ToastaModule.forRoot(),
@@ -80,9 +77,7 @@ const GUARDS = [GameGuard];
         ModalModule.forRoot(),
         BrowserAnimationsModule,
         BsDropdownModule.forRoot(),
-        SocialLoginModule,
-    ],
-    providers: [
+        SocialLoginModule], providers: [
         { provide: ErrorHandler, useClass: AppErrorHandler },
         // { provide: OAuthStorage, useClass: AuthStorage },
         { provide: BsDropdownConfig, useValue: { autoClose: true } },
@@ -118,9 +113,8 @@ const GUARDS = [GameGuard];
         },
         ...GUARDS,
         { provide: HTTP_INTERCEPTORS, useClass: LoadingInterceptorService, multi: true },
-    ],
-    bootstrap: [AppComponent]
-})
+        provideHttpClient(withInterceptorsFromDi()),
+    ] })
 export class AppModule { }
 
 export function onError(error) {
