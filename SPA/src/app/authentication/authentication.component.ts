@@ -11,9 +11,10 @@ import { UserLogin } from 'src/Types/UserLogin';
 import { Utilities } from 'src/Utilities/Utilities';
 
 @Component({
-  selector: 'app-authentication',
-  templateUrl: './authentication.component.html',
-  styleUrls: ['./authentication.component.scss']
+    selector: 'app-authentication',
+    templateUrl: './authentication.component.html',
+    styleUrls: ['./authentication.component.scss'],
+    standalone: false
 })
 export class AuthenticationComponent extends FormHelper implements OnInit  {
     

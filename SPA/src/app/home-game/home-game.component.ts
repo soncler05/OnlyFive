@@ -16,9 +16,10 @@ import { Player } from 'src/tools/player';
 import { HubCallback, HubDataTypeEnum, HubNewGuest, HubNewUserName, UserTypeEnum } from 'src/Types/Hub';
 
 @Component({
-  selector: 'app-home-game',
-  templateUrl: './home-game.component.html',
-  styleUrls: ['./home-game.component.css']
+    selector: 'app-home-game',
+    templateUrl: './home-game.component.html',
+    styleUrls: ['./home-game.component.css'],
+    standalone: false
 })
 export class HomeGameComponent extends ComponentHelper implements OnInit,AfterViewInit, OnDestroy {
   isUp = true;

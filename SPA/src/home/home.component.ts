@@ -14,9 +14,10 @@ import { Comment } from 'src/Types/comment';
 import { Game, GameRoundsEnum } from 'src/Types/Game';
 
 @Component({
-  selector: 'app-home',
-  templateUrl: './home.component.html',
-  styleUrls: ['./home.component.scss']
+    selector: 'app-home',
+    templateUrl: './home.component.html',
+    styleUrls: ['./home.component.scss'],
+    standalone: false
 })
 export class HomeComponent extends ComponentHelper implements OnInit, AfterViewInit {
 

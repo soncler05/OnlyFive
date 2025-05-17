@@ -5,9 +5,10 @@ import { Player } from 'src/tools/player';
 import { Game } from 'src/Types/Game';
 
 @Component({
-  selector: 'app-game-result',
-  templateUrl: './game-result.component.html',
-  styleUrls: ['./game-result.component.css']
+    selector: 'app-game-result',
+    templateUrl: './game-result.component.html',
+    styleUrls: ['./game-result.component.css'],
+    standalone: false
 })
 export class GameResultComponent implements OnInit {
 

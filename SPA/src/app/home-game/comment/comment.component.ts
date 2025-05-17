@@ -5,9 +5,10 @@ import { FormHelper } from 'src/helpers/form-helper';
 import { CommentValidation } from './validation';
 
 @Component({
-  selector: 'app-comment',
-  templateUrl: './comment.component.html',
-  styleUrls: ['./comment.component.css']
+    selector: 'app-comment',
+    templateUrl: './comment.component.html',
+    styleUrls: ['./comment.component.css'],
+    standalone: false
 })
 export class CommentComponent extends FormHelper<CommentValidation> implements OnInit {
   send: (comment) => void;

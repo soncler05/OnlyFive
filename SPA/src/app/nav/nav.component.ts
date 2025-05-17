@@ -17,9 +17,10 @@ import { UserTypeEnum } from 'src/Types/Hub';
 import { DBkeys } from 'src/Utilities/db-keys';
 
 @Component({
-  selector: 'app-nav',
-  templateUrl: './nav.component.html',
-  styleUrls: ['./nav.component.scss']
+    selector: 'app-nav',
+    templateUrl: './nav.component.html',
+    styleUrls: ['./nav.component.scss'],
+    standalone: false
 })
 export class NavComponent extends ComponentHelper implements OnInit {
   @Input() isUp = true;

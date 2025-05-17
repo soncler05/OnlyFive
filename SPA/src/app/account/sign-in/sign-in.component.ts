@@ -12,9 +12,10 @@ import { UserLogin } from 'src/Types/UserLogin';
 import { Utilities } from 'src/Utilities/Utilities';
 
 @Component({
-  selector: 'app-sign-in',
-  templateUrl: './sign-in.component.html',
-  styleUrls: ['./sign-in.component.scss']
+    selector: 'app-sign-in',
+    templateUrl: './sign-in.component.html',
+    styleUrls: ['./sign-in.component.scss'],
+    standalone: false
 })
 export class SignInComponent extends FormHelper implements OnInit {
 
