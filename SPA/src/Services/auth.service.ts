@@ -24,7 +24,7 @@ import { AuthOpenIdProviders } from './auth.openId.provider';
 // import { User } from '../models/user.model';
 // import { PermissionValues } from '../models/permission.model';
 
-@Injectable()
+@Injectable({providedIn: 'root'})
 export class AuthService {
   private readonly _discoveryDocUrl: string = '/.well-known/openid-configuration';
 

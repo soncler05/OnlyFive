@@ -40,7 +40,8 @@ import { CommentComponent } from './home-game/comment/comment.component';
 
 
 const GUARDS = [GameGuard];
-@NgModule({ declarations: [
+@NgModule({
+    declarations: [
         AppComponent,
         HomeGameComponent,
         HomeComponent,
@@ -56,17 +57,12 @@ const GUARDS = [GameGuard];
         GeneralModalComponent,
         CommentComponent
     ],
-    bootstrap: [AppComponent], imports: [ReactiveFormsModule,
+    imports: [
+        ReactiveFormsModule,
         BrowserModule,
         FormsModule,
         AppRoutingModule,
         ToastaModule.forRoot(),
-        // OAuthModule.forRoot({
-        //   resourceServer:{
-        //     allowedUrls: [environment.tokenUrl],
-        //     sendAccessToken: true
-        //   }
-        // }),
         TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
@@ -77,7 +73,10 @@ const GUARDS = [GameGuard];
         ModalModule.forRoot(),
         BrowserAnimationsModule,
         BsDropdownModule.forRoot(),
-        SocialLoginModule], providers: [
+        SocialLoginModule,
+    ],
+    bootstrap: [AppComponent],
+    providers: [
         { provide: ErrorHandler, useClass: AppErrorHandler },
         // { provide: OAuthStorage, useClass: AuthStorage },
         { provide: BsDropdownConfig, useValue: { autoClose: true } },

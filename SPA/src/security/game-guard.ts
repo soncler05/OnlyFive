@@ -9,7 +9,9 @@ import { GameService } from "src/Services/http/game.service";
 import { Helper } from "src/tools/Helper";
 import { Game } from "src/Types/Game";
 
-@Injectable()
+@Injectable({
+    providedIn: 'root'
+})
 export class GameGuard  {
     game: Game;
     
