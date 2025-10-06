@@ -28,3 +28,5 @@
 /API/OnlyFive.Types/obj
 /API/OnlyFive.sln
 **/bin/*
+/.vs
+/API/.vs
